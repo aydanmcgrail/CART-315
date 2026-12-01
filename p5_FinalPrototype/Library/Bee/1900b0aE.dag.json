@@ -175,7 +175,7 @@
       "ActionType": "WriteFile",
       "PayloadOffset": 116,
       "PayloadLength": 58,
-      "PayloadDebugContentSnippet": "C:\\Users\\aydan\\Documents\\GitHu",
+      "PayloadDebugContentSnippet": "C:\\Users\\Aydan\\Documents\\GitHu",
       "Inputs": [],
       "InputFlags": [],
       "Outputs": [
@@ -209,7 +209,7 @@
       "ActionType": "WriteFile",
       "PayloadOffset": 38379,
       "PayloadLength": 71,
-      "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\aydan\\Docum",
+      "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\Aydan\\Docum",
       "Inputs": [],
       "InputFlags": [],
       "Outputs": [
@@ -4237,7 +4237,7 @@
       "ActionType": "WriteFile",
       "PayloadOffset": 50415,
       "PayloadLength": 58,
-      "PayloadDebugContentSnippet": "C:\\Users\\aydan\\Documents\\GitHu",
+      "PayloadDebugContentSnippet": "C:\\Users\\Aydan\\Documents\\GitHu",
       "Inputs": [],
       "InputFlags": [],
       "Outputs": [
@@ -4271,7 +4271,7 @@
       "ActionType": "WriteFile",
       "PayloadOffset": 94016,
       "PayloadLength": 71,
-      "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\aydan\\Docum",
+      "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\Aydan\\Docum",
       "Inputs": [],
       "InputFlags": [],
       "Outputs": [
@@ -5573,7 +5573,7 @@
     {
       "Annotation": "BuildPlayerDataGenerator Library/BuildPlayerData/Editor/TypeDb-All.json",
       "DisplayName": "Extracting script serialization layouts",
-      "Action": "\"C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Data\\netcorerun\\netcorerun.exe\" \"C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Data/Tools/BuildPipeline/BuildPlayerDataGenerator/BuildPlayerDataGenerator.exe\" -a=\"C:\\Users\\aydan\\Documents\\GitHub\\CART-315\\p5_FinalPrototype\\Library\\ScriptAssemblies\\Unity.Multiplayer.Center.Common.dll\" -s=\"C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.26f1\\Editor\\Data\\Managed\\UnityEngine\" -s=\"C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.26f1\\Editor\\Data\\NetStandard\\compat\\2.1.0\\shims\\netfx\" -s=\"C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.26f1\\Editor\\Data\\NetStandard\\compat\\2.1.0\\shims\\netstandard\" -s=\"C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.26f1\\Editor\\Data\\NetStandard\\EditorExtensions\" -s=\"C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.26f1\\Editor\\Data\\NetStandard\\Extensions\\2.0.0\" -s=\"C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.26f1\\Editor\\Data\\NetStandard\\ref\\2.1.0\" -s=\"C:\\Users\\aydan\\Documents\\GitHub\\CART-315\\p5_FinalPrototype\\Library\\ScriptAssemblies\" -o=\"Library/BuildPlayerData/Editor\" -rn=\"\" -tn=\"TypeDb-All.json\"",
+      "Action": "\"C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Data\\netcorerun\\netcorerun.exe\" \"C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Data/Tools/BuildPipeline/BuildPlayerDataGenerator/BuildPlayerDataGenerator.exe\" -a=\"C:\\Users\\Aydan\\Documents\\GitHub\\CART-315\\p5_FinalPrototype\\Library\\ScriptAssemblies\\Unity.Multiplayer.Center.Common.dll\" -s=\"C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.26f1\\Editor\\Data\\Managed\\UnityEngine\" -s=\"C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.26f1\\Editor\\Data\\NetStandard\\compat\\2.1.0\\shims\\netfx\" -s=\"C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.26f1\\Editor\\Data\\NetStandard\\compat\\2.1.0\\shims\\netstandard\" -s=\"C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.26f1\\Editor\\Data\\NetStandard\\EditorExtensions\" -s=\"C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.26f1\\Editor\\Data\\NetStandard\\Extensions\\2.0.0\" -s=\"C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.26f1\\Editor\\Data\\NetStandard\\ref\\2.1.0\" -s=\"C:\\Users\\Aydan\\Documents\\GitHub\\CART-315\\p5_FinalPrototype\\Library\\ScriptAssemblies\" -o=\"Library/BuildPlayerData/Editor\" -rn=\"\" -tn=\"TypeDb-All.json\"",
       "Inputs": [
         "C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Data/netcorerun/netcorerun.exe",
         "C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Data/Tools/BuildPipeline/BuildPlayerDataGenerator/BuildPlayerDataGenerator.exe",
@@ -5774,6 +5774,6 @@
   "SharedResources": [],
   "Scanners": [],
   "Identifier": "Library/Bee/1900b0aE.dag.json",
-  "PayloadsFile": "C:/Users/aydan/Documents/GitHub/CART-315/p5_FinalPrototype/Library/Bee/1900b0aE.dag.payloads",
+  "PayloadsFile": "C:/Users/Aydan/Documents/GitHub/CART-315/p5_FinalPrototype/Library/Bee/1900b0aE.dag.payloads",
   "RelativePathToRoot": "../.."
 }
