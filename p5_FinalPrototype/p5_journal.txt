@@ -19,6 +19,8 @@ timer for collecting enough flowers
 
 Entry 2: 
 
+I made the 3d models and realized with no great surprise that I spent way too much time modeling them. I should have made them way stripped down. The way I chose to save time is that the animation for the character's legs and arm animations will be barebone. Just a simple forward and backward motion for the legs for example. This way it will not be a animation learning process and more of a unity learning process since it will be ''animation'' will be donne all in unity with scripts. 
+
 Entry 3: 
 
 Entry 4: 
