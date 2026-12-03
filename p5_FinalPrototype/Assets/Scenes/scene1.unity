@@ -141,7 +141,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c97f8c2494fb77e429a1f67d5fc5a0a0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c97f8c2494fb77e429a1f67d5fc5a0a0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -361,6 +361,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 326142133}
+  - component: {fileID: 326142134}
   m_Layer: 0
   m_Name: stinger
   m_TagString: Untagged
@@ -383,6 +384,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1197953457}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &326142134
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326142132}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.46, y: 0.67, z: 1.01}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &391186204 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d8207e3d305167145960b631d8fd8901, type: 3}
@@ -447,7 +469,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c97f8c2494fb77e429a1f67d5fc5a0a0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8000002
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c97f8c2494fb77e429a1f67d5fc5a0a0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1206,11 +1228,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a5e338b58e3477cbfba8b5f714be35d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WingFlap
-  leftWing: {fileID: 17262248}
-  rightWing: {fileID: 476742509}
+  leftWing: {fileID: 0}
+  rightWing: {fileID: 0}
   baseXRotation: -58.721
   flapXRotation: 25
-  flapSpeed: 8
+  flapSpeed: 60
 --- !u!1 &1656826013
 GameObject:
   m_ObjectHideFlags: 0
@@ -1399,6 +1421,7 @@ GameObject:
   - component: {fileID: 1815012765}
   - component: {fileID: 1815012766}
   - component: {fileID: 1815012767}
+  - component: {fileID: 1815012768}
   m_Layer: 0
   m_Name: playerBee
   m_TagString: Untagged
@@ -1435,11 +1458,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd4d608b5a4ff734ba4cb3ca989597b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BeeMotion
-  movementSpeed: 5
+  movementSpeed: 12
   movementSmoothTime: 0.15
-  turnSpeed: 90
-  movementJitterAmount: 0.06
-  movementJitterFrequency: 18
+  turnSpeed: 180
+  movementJitterAmount: 0.1
+  movementJitterFrequency: 10
   movementReference: {fileID: 0}
   visualModel: {fileID: 0}
   visualWings: {fileID: 0}
@@ -1468,8 +1491,29 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!65 &1815012768
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1815012764}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.82, y: 2.68, z: 2.86}
+  m_Center: {x: 0, y: 0.26, z: 0}
 --- !u!1 &1817903305
 GameObject:
   m_ObjectHideFlags: 0
@@ -1605,8 +1649,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentState: 0
   movementSpeed: 4
-  horizontalRange: 12
-  spinDuration: 0.5
+  movementBounds: {fileID: 0}
+  minDirectionChangeInterval: 2
+  maxDirectionChangeInterval: 5
   flowerDetectionDistance: 8
 --- !u!65 &2000000001
 BoxCollider:
@@ -1627,7 +1672,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 7.263092, z: 3.5712128}
+  m_Size: {x: 3.49, y: 7.263092, z: 3.5712128}
   m_Center: {x: -1.9093613e-15, y: 4.2810297, z: -1.1343591}
 --- !u!54 &2000000002
 Rigidbody:
@@ -1654,7 +1699,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 126
   m_CollisionDetection: 0
 --- !u!1 &2021875200
 GameObject:

@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class FlowerSpawner : MonoBehaviour
 {
+    private const float SpawnIntervalSeconds = 7f;
+
     [SerializeField] private GameObject flowerTemplate;
     [SerializeField] private BoxCollider spawnArea;
     [SerializeField] private float spawnHeight = -1.1f;
@@ -25,18 +27,10 @@ public class FlowerSpawner : MonoBehaviour
         flowerTemplate.transform.position = basePosition;
         SetFlowerBodiesKinematic(flowerTemplate);
         Debug.Log(
-            $"FlowerSpawner ready on {name}. Base flower height: {flowerTemplate.transform.position.y}. Spawn height: {spawnHeight}. Right-click the Game view to spawn a flower.",
+            $"FlowerSpawner ready on {name}. Base flower height: {flowerTemplate.transform.position.y}. Spawn height: {spawnHeight}. A flower will spawn every {SpawnIntervalSeconds} seconds.",
             this);
-    }
 
-
-    private void Update()
-    {
-        if (Input.GetMouseButtonDown(1))
-        {
-            Debug.Log("FlowerSpawner detected a right-click.", this);
-            SpawnFlower();
-        }
+        InvokeRepeating(nameof(SpawnFlower), SpawnIntervalSeconds, SpawnIntervalSeconds);
     }
 
     private void SpawnFlower()
