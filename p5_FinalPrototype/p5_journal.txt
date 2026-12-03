@@ -23,4 +23,20 @@ I made the 3d models and realized with no great surprise that I spent way too mu
 
 Entry 3: 
 
+Inside of unity I assembled the 3d models into sections. For example I have a section for the kid that goes like this: 
+
+kid> 
+	body>
+	arms> right arm & left arm
+	legs> right leg & left leg
+With this way of dividing things I believe it's the best way to separate some specific motion like for example the motion of the legs while still making them follow the motion of the body. 
+
+
+
 Entry 4: 
+I started working on the scripts that handles the motion of the kid. I separated it into states that the kid can be in, one state at a time. there is the basic motion state that handles the back and forth of the kid. there is the gathering flower state that the kid enters when a flower is in their perimeter and a going back state for coming back to the basic state when the flower has been reached and disappears. I think it is the best thing that I can do with what I know and will help make sure that each action exist only in its assigned state so that this no overlap that could cause errors. It is a simple system but it should work when fully implemented. 
+
+I also changed my mind with the initial idea of making a round field. The kid and the flowers would be set upon this uneven area but I noticed I had tons of problems making sure I made the objects stuck to the ground of a flat panel. I am guessing that if I have problems with a flat ground a round one will be way too complicated. 
+
+what I will do is that the limits of my flat ground will go down smoothly so that the objects are sitting on a large mountain but with a flat top. and other all round plains will be placed around the main one for esthetic reasons. 
+
