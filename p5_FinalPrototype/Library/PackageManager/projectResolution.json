@@ -9,6 +9,16 @@
     "C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.26f1\\Editor\\Data\\Resources\\PackageManager\\BuiltInPackages\\BuiltInPackagesCombined.sha1"
   ],
   "outputs": {
+    "com.unity.cinemachine@3.1.8": {
+      "name": "com.unity.cinemachine",
+      "displayName": "Cinemachine",
+      "resolvedPath": "C:\\Users\\Aydan\\Documents\\GitHub\\CART-315\\p5_FinalPrototype\\Library\\PackageCache\\com.unity.cinemachine@f2cd014d716e",
+      "fingerprint": "f2cd014d716eebd6e03224b6a85bf8934df09d5f",
+      "editorCompatibility": "2022.3.0a1",
+      "version": "3.1.8",
+      "source": "registry",
+      "testable": false
+    },
     "com.unity.multiplayer.center@1.0.1": {
       "name": "com.unity.multiplayer.center",
       "displayName": "Multiplayer Center",
@@ -305,6 +315,36 @@
       "resolvedPath": "C:\\Users\\Aydan\\Documents\\GitHub\\CART-315\\p5_FinalPrototype\\Library\\PackageCache\\com.unity.modules.hierarchycore",
       "version": "1.0.0",
       "source": "builtin",
+      "testable": false
+    },
+    "com.unity.splines@2.9.1": {
+      "name": "com.unity.splines",
+      "displayName": "Splines",
+      "resolvedPath": "C:\\Users\\Aydan\\Documents\\GitHub\\CART-315\\p5_FinalPrototype\\Library\\PackageCache\\com.unity.splines@edbe9aefec91",
+      "fingerprint": "edbe9aefec91ff24e12d991794b09acf88afcddd",
+      "editorCompatibility": "2022.3.0a1",
+      "version": "2.9.1",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.mathematics@1.3.3": {
+      "name": "com.unity.mathematics",
+      "displayName": "Mathematics",
+      "resolvedPath": "C:\\Users\\Aydan\\Documents\\GitHub\\CART-315\\p5_FinalPrototype\\Library\\PackageCache\\com.unity.mathematics@19a9377c4ffa",
+      "fingerprint": "19a9377c4ffa59370edad3e6a34e4445529badde",
+      "editorCompatibility": "2021.3.0a1",
+      "version": "1.3.3",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.settings-manager@2.1.1": {
+      "name": "com.unity.settings-manager",
+      "displayName": "Settings Manager",
+      "resolvedPath": "C:\\Users\\Aydan\\Documents\\GitHub\\CART-315\\p5_FinalPrototype\\Library\\PackageCache\\com.unity.settings-manager@0b8638c5ce86",
+      "fingerprint": "0b8638c5ce86009d785da17b17aaf629047f64ce",
+      "editorCompatibility": "2022.3.0a1",
+      "version": "2.1.1",
+      "source": "registry",
       "testable": false
     }
   }

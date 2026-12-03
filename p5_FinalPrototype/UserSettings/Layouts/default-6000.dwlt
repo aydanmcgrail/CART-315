@@ -69,8 +69,8 @@ MonoBehaviour:
     y: 0
     width: 618
     height: 951
-  m_MinSize: {x: 275, y: 50}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 276, y: 76}
+  m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 14}
   m_Panes:
   - {fileID: 14}
@@ -301,7 +301,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 43
+    y: 0
     width: 1920
     height: 36
   m_SerializedDataModeController:
@@ -619,7 +619,6 @@ MonoBehaviour:
     m_ExpandedIDs:
     - m_Data: 0
     - m_Data: 20120
-    - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -734,8 +733,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Inspector\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1302
-    y: 79
+    x: 1303
+    y: 24
     width: 617
     height: 925
   m_SerializedDataModeController:
@@ -786,7 +785,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 79
+    y: 24
     width: 227
     height: 685
   m_SerializedDataModeController:
@@ -805,10 +804,9 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs:
-      - m_Data: 19856
+      m_SelectedIDs: []
       m_LastClickedID:
-        m_Data: 19856
+        m_Data: 0
       m_ExpandedIDs:
       - m_Data: -1312
       - m_Data: 19900
@@ -1388,7 +1386,7 @@ MonoBehaviour:
   m_Rotation:
     m_Target: {x: 0.047298826, y: -0.16790275, z: 0.008065545, w: 0.98463553}
     speed: 2
-    m_Value: {x: 0.047298808, y: -0.1679027, z: 0.008065542, w: 0.9846352}
+    m_Value: {x: -0.047298826, y: 0.16790275, z: -0.008065545, w: -0.9846355}
   m_Size:
     m_Target: 25.662615
     speed: 2
@@ -1447,8 +1445,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Game\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 228
-    y: 79
+    x: 229
+    y: 24
     width: 1072
     height: 685
   m_SerializedDataModeController:
@@ -1551,7 +1549,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 790
+    y: 735
     width: 1301
     height: 214
   m_SerializedDataModeController:

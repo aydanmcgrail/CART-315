@@ -7,7 +7,7 @@ public class FlowerSpawner : MonoBehaviour
     [SerializeField] private BoxCollider spawnArea;
     [SerializeField] private float spawnHeight = -1.1f;
     [SerializeField] private float scaleInDuration = 1f;
-//asa/
+
     private void Start()
     {
         spawnHeight = -Mathf.Abs(spawnHeight);

@@ -2,96 +2,84 @@ using UnityEngine;
 
 public class BeeMotion : MonoBehaviour
 {
-    [SerializeField] private float movementSpeed = 5f;
-    [SerializeField] private float movementSmoothTime = 0.15f;
-    [SerializeField] private float turnSmoothTime = 0.15f;
-    [SerializeField] private Camera followCamera;
-    [SerializeField] private Vector3 cameraOffset = new Vector3(0f, 3.5f, -8f);
-    [SerializeField] private float cameraLookAtHeight = 1f;
-    [SerializeField] private float cameraSmoothTime = 0.15f;
+    private const int RightMouseButton = 1;
+
+    [SerializeField] private float movementSpeed = 8f;
+    [SerializeField] private float movementSmoothTime = 0.25f;
+    [SerializeField] private float turnSpeed = 90f;
+    [SerializeField] private float movementJitterAmount = 0.06f;
+    [SerializeField] private float movementJitterFrequency = 18f;
+    [SerializeField] private Transform movementReference;
+    [SerializeField] private Transform visualModel;
+    [SerializeField] private Transform visualWings;
 
     private Vector3 smoothedMovement;
     private Vector3 movementVelocity;
-    private Vector3 cameraPositionVelocity;
-    private float turnVelocity;
-    private Vector3 startingEulerAngles;
-    private float startingZRotation;
+    private Vector3 previousJitterOffset;
+    private Quaternion visualStartingLocalRotation;
+    private Quaternion wingsStartingLocalRotation;
 
     private void Awake()
     {
-        startingEulerAngles = transform.eulerAngles;
-        startingZRotation = startingEulerAngles.z;
-
-        if (followCamera == null)
+        if (visualModel == null)
         {
-            followCamera = Camera.main;
+            Transform body = transform.Find("BeeBody");
+            visualModel = body != null ? body : transform;
         }
 
-        if (followCamera == null)
+        visualStartingLocalRotation = visualModel.localRotation;
+
+        if (visualWings == null)
         {
-            Debug.LogWarning("BeeMotion could not find a camera to follow. Assign one in the Inspector or tag it MainCamera.", this);
-            return;
+            visualWings = transform.Find("Wings");
         }
 
-        PositionCameraImmediately();
+        if (visualWings != null)
+        {
+            wingsStartingLocalRotation = visualWings.localRotation;
+        }
     }
 
     private void Update()
     {
         UpdateMovement();
         UpdateFacing();
-    }
-
-    private void LateUpdate()
-    {
-        if (followCamera == null)
-        {
-            return;
-        }
-
-        Vector3 lookAtPosition = transform.position + Vector3.up * cameraLookAtHeight;
-        Vector3 targetPosition = transform.position + cameraOffset;
-        followCamera.transform.position = Vector3.SmoothDamp(
-            followCamera.transform.position,
-            targetPosition,
-            ref cameraPositionVelocity,
-            Mathf.Max(0.01f, cameraSmoothTime));
-        followCamera.transform.LookAt(lookAtPosition);
-    }
-
-    private void PositionCameraImmediately()
-    {
-        followCamera.transform.position = transform.position + cameraOffset;
-        followCamera.transform.LookAt(transform.position + Vector3.up * cameraLookAtHeight);
+        UpdateVisualFlip();
     }
 
     private void UpdateMovement()
     {
         Vector3 input = Vector3.zero;
+        Transform directionReference = movementReference != null ? movementReference : transform;
 
-        if (Input.GetKey(KeyCode.UpArrow))
+        if (Input.GetKey(KeyCode.W))
         {
-            input.z += 1f;
+            input -= directionReference.forward;
         }
 
-        if (Input.GetKey(KeyCode.DownArrow))
+        if (Input.GetKey(KeyCode.S))
         {
-            input.z -= 1f;
+            input += directionReference.forward;
         }
 
-        if (Input.GetKey(KeyCode.LeftArrow))
+        if (Input.GetKey(KeyCode.A))
         {
-            input.x -= 1f;
+            input += directionReference.right;
         }
 
-        if (Input.GetKey(KeyCode.RightArrow))
+        if (Input.GetKey(KeyCode.D))
         {
-            input.x += 1f;
+            input -= directionReference.right;
+        }
+
+        if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+        {
+            input += Vector3.down;
         }
 
         if (Input.GetKey(KeyCode.Space))
         {
-            input.y += 1f;
+            input += Vector3.up;
         }
 
         input = Vector3.ClampMagnitude(input, 1f) * movementSpeed;
@@ -100,30 +88,65 @@ public class BeeMotion : MonoBehaviour
             input,
             ref movementVelocity,
             Mathf.Max(0.01f, movementSmoothTime));
-        transform.position += smoothedMovement * Time.deltaTime;
+
+        Vector3 jitterOffset = Vector3.zero;
+        if (input.sqrMagnitude > 0f)
+        {
+            float time = Time.time * movementJitterFrequency;
+            jitterOffset = new Vector3(
+                Mathf.PerlinNoise(time, 0f) - 0.5f,
+                Mathf.PerlinNoise(0f, time) - 0.5f,
+                Mathf.PerlinNoise(time, time) - 0.5f) * (movementJitterAmount * 2f);
+        }
+
+        transform.position += smoothedMovement * Time.deltaTime + jitterOffset - previousJitterOffset;
+        previousJitterOffset = jitterOffset;
     }
 
     private void UpdateFacing()
     {
-        float targetZRotation = startingZRotation + (Input.GetMouseButton(0) ? 180f : 0f);
-        float currentZRotation = transform.eulerAngles.z;
-        float smoothedZRotation = Mathf.SmoothDampAngle(
-            currentZRotation,
-            targetZRotation,
-            ref turnVelocity,
-            Mathf.Max(0.01f, turnSmoothTime));
+        if (!Input.GetKey(KeyCode.W) && !Input.GetKey(KeyCode.S))
+        {
+            return;
+        }
 
-        transform.rotation = Quaternion.Euler(
-            startingEulerAngles.x,
-            startingEulerAngles.y,
-            smoothedZRotation);
+        float turnDirection = 0f;
+        if (Input.GetKey(KeyCode.A))
+        {
+            turnDirection -= 1f;
+        }
+
+        if (Input.GetKey(KeyCode.D))
+        {
+            turnDirection += 1f;
+        }
+
+        if (turnDirection == 0f)
+        {
+            return;
+        }
+
+        transform.Rotate(Vector3.up, turnDirection * turnSpeed * Time.deltaTime, Space.World);
+    }
+
+    private void UpdateVisualFlip()
+    {
+        float flipAngle = Input.GetMouseButton(RightMouseButton) ? 180f : 0f;
+        Quaternion flipRotation = Quaternion.Euler(0f, flipAngle, 0f);
+        visualModel.localRotation = visualStartingLocalRotation * flipRotation;
+
+        if (visualWings != null)
+        {
+            visualWings.localRotation = wingsStartingLocalRotation * flipRotation;
+        }
     }
 
     private void OnValidate()
     {
         movementSpeed = Mathf.Max(0f, movementSpeed);
         movementSmoothTime = Mathf.Max(0.01f, movementSmoothTime);
-        turnSmoothTime = Mathf.Max(0.01f, turnSmoothTime);
-        cameraSmoothTime = Mathf.Max(0.01f, cameraSmoothTime);
+        turnSpeed = Mathf.Max(0f, turnSpeed);
+        movementJitterAmount = Mathf.Max(0f, movementJitterAmount);
+        movementJitterFrequency = Mathf.Max(0f, movementJitterFrequency);
     }
 }
