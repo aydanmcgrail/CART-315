@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum KidMotionState
@@ -17,9 +18,13 @@ public class KidMotion : MonoBehaviour
     [SerializeField] private float minDirectionChangeInterval = 2f;
     [SerializeField] private float maxDirectionChangeInterval = 5f;
     [SerializeField] private float flowerDetectionDistance = 8f;
+    [SerializeField] private float tearSideSpeed = 4.5f;
+    [SerializeField] private float tearUpwardSpeed = 6f;
+    [SerializeField] private float tearLifetime = 5f;
 
     private Rigidbody body;
     private BoxCollider bodyCollider;
+    private Transform[] tearTemplates;
     private Vector3 centerPosition;
     private Quaternion startingRotation;
     private Transform targetFlower;
@@ -34,6 +39,7 @@ public class KidMotion : MonoBehaviour
     {
         body = GetComponent<Rigidbody>();
         bodyCollider = GetComponent<BoxCollider>();
+        CacheTearTemplates();
         body.useGravity = true;
         body.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
         body.interpolation = RigidbodyInterpolation.Interpolate;
@@ -345,6 +351,63 @@ public class KidMotion : MonoBehaviour
         }
     }
 
+    public void ShootTears()
+    {
+        if (tearTemplates == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < tearTemplates.Length; i++)
+        {
+            Transform template = tearTemplates[i];
+            Vector3 spawnPosition = template.position;
+            GameObject tear = Instantiate(template.gameObject, spawnPosition, template.rotation);
+            tear.SetActive(true);
+
+            Rigidbody tearBody = tear.GetComponent<Rigidbody>();
+            tearBody.isKinematic = false;
+            tearBody.useGravity = true;
+            tearBody.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+            Vector3 sideDirection = i == 0 ? -transform.right : transform.right;
+            tearBody.linearVelocity = sideDirection * tearSideSpeed + Vector3.up * tearUpwardSpeed;
+            Destroy(tear, tearLifetime);
+        }
+    }
+
+    private void CacheTearTemplates()
+    {
+        Transform tearsRoot = transform.Find("Tears");
+        if (tearsRoot == null)
+        {
+            Debug.LogError("KidMotion could not find a child named Tears.", this);
+            return;
+        }
+
+        List<Transform> templates = new List<Transform>();
+        for (int i = 0; i < tearsRoot.childCount; i++)
+        {
+            Transform template = tearsRoot.GetChild(i);
+            Rigidbody tearBody = template.GetComponent<Rigidbody>();
+            if (tearBody == null)
+            {
+                Debug.LogError("Each child of Tears must have a Rigidbody.", template);
+                continue;
+            }
+
+            tearBody.isKinematic = true;
+            tearBody.useGravity = false;
+            template.gameObject.SetActive(false);
+            templates.Add(template);
+        }
+
+        tearTemplates = templates.ToArray();
+        if (tearTemplates.Length != 2)
+        {
+            Debug.LogError("KidMotion expects exactly two tear templates under Tears.", this);
+        }
+    }
+
     private void ResetBasicMotion()
     {
         body.position = centerPosition;
@@ -366,5 +429,8 @@ public class KidMotion : MonoBehaviour
         minDirectionChangeInterval = Mathf.Max(0.1f, minDirectionChangeInterval);
         maxDirectionChangeInterval = Mathf.Max(minDirectionChangeInterval, maxDirectionChangeInterval);
         flowerDetectionDistance = Mathf.Max(0f, flowerDetectionDistance);
+        tearSideSpeed = Mathf.Max(0f, tearSideSpeed);
+        tearUpwardSpeed = Mathf.Max(0f, tearUpwardSpeed);
+        tearLifetime = Mathf.Max(0.1f, tearLifetime);
     }
 }

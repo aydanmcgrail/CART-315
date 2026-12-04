@@ -62,11 +62,21 @@ I now have to create a collision box for the new object i called singer and that
 
 
 
+
 Entry 6:
 I changed the motion of the kid because I encountered a problem. I originally made the kid walk in a back and forth motion from left to right but i noticed that when a collision occured between the kid and the bee ,the kid back and forth motion would mess up. 
 To fix things I made the kid walk forward and at a certain interval of time the kid can change course in a random direction. I also changed the distance treshold for the kid to see a flower and go towards it. I noticed the distance was not enough so he would almost never go to flowers. 
 
 maybe I should just change the size of the area the objects are in. There might be a good change to make things happen more frequently if every thing is just more crowded. I may try that out. 
+
+
+
+
+Entry 7:
+
+With the in class presentation I had several ideas suggested that could fix some of the problem or I should say the undefined elements of my prototype. I was given the suggestion of making the flowers have a lifespan in order to add a bit of challenge to the game. Because I want to add some kind of race between the kid and the bee that both want to gather the flowers for their own reasons, making the ungathered flowers die add a layer of difficulty. That way, The player bee can't just wander around unbothered by the kid. 
+
+I was also told to think about the reason why I added an option for the player to move the bee up and down and if this motion has any relation to any gameplay inside the game. Thinking about it I don't see any good reason as to why I added it outside of because I wanted to add it to see if I could make it work. I think I should remove them to make the gameplay more stripped down.  
 
 
 

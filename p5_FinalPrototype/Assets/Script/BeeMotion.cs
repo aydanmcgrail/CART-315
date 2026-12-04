@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class BeeMotion : MonoBehaviour
@@ -45,6 +46,26 @@ public class BeeMotion : MonoBehaviour
         UpdateMovement();
         UpdateFacing();
         UpdateVisualFlip();
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        Transform flower = collision.transform;
+        while (flower != null && !IsFlowerName(flower.name))
+        {
+            flower = flower.parent;
+        }
+
+        if (flower != null)
+        {
+            Destroy(flower.gameObject);
+        }
+    }
+
+    private static bool IsFlowerName(string objectName)
+    {
+        return string.Equals(objectName, "Flower", StringComparison.OrdinalIgnoreCase) ||
+            objectName.StartsWith("Flower(Clone)", StringComparison.OrdinalIgnoreCase);
     }
 
     private void UpdateMovement()

@@ -9,6 +9,8 @@ public class FlowerSpawner : MonoBehaviour
     [SerializeField] private BoxCollider spawnArea;
     [SerializeField] private float spawnHeight = -1.1f;
     [SerializeField] private float scaleInDuration = 1f;
+    [SerializeField] private float flowerLifetime = 12f;
+    [SerializeField] private float shrinkDuration = 1f;
 
     private void Start()
     {
@@ -33,7 +35,7 @@ public class FlowerSpawner : MonoBehaviour
         InvokeRepeating(nameof(SpawnFlower), SpawnIntervalSeconds, SpawnIntervalSeconds);
     }
 
-    private void SpawnFlower()
+    public void SpawnFlower()
     {
         if (flowerTemplate == null || spawnArea == null)
         {
@@ -47,6 +49,23 @@ public class FlowerSpawner : MonoBehaviour
             spawnHeight,
             Random.Range(bounds.min.z, bounds.max.z));
 
+        CreateFlower(spawnPosition);
+    }
+
+    public void SpawnFlowerAt(Vector3 position)
+    {
+        if (flowerTemplate == null)
+        {
+            Debug.LogError("FlowerSpawner requires a flower template.", this);
+            return;
+        }
+
+        position.y = spawnHeight;
+        CreateFlower(position);
+    }
+
+    private void CreateFlower(Vector3 spawnPosition)
+    {
         GameObject flower = Instantiate(
             flowerTemplate,
             spawnPosition,
@@ -56,8 +75,7 @@ public class FlowerSpawner : MonoBehaviour
 
         Vector3 targetScale = flower.transform.localScale;
         flower.transform.localScale = Vector3.zero;
-        StartCoroutine(ScaleIn(flower.transform, targetScale));
-        Debug.Log($"Spawned {flower.name} at {spawnPosition}.", flower);
+        StartCoroutine(ScaleInAndExpire(flower.transform, targetScale));
     }
 
     private static void SetFlowerBodiesKinematic(GameObject flower)
@@ -70,13 +88,17 @@ public class FlowerSpawner : MonoBehaviour
         foreach (Rigidbody body in flower.GetComponentsInChildren<Rigidbody>(true))
         {
             body.useGravity = false;
-            body.linearVelocity = Vector3.zero;
-            body.angularVelocity = Vector3.zero;
+            if (!body.isKinematic)
+            {
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
+            }
+
             body.isKinematic = true;
         }
     }
 
-    private IEnumerator ScaleIn(Transform flower, Vector3 targetScale)
+    private IEnumerator ScaleInAndExpire(Transform flower, Vector3 targetScale)
     {
         float duration = Mathf.Max(0.01f, scaleInDuration);
         float elapsed = 0f;
@@ -97,11 +119,40 @@ public class FlowerSpawner : MonoBehaviour
         {
             flower.localScale = targetScale;
         }
+
+        yield return new WaitForSeconds(Mathf.Max(0f, flowerLifetime));
+
+        if (flower == null)
+        {
+            yield break;
+        }
+
+        Vector3 startingScale = flower.localScale;
+        duration = Mathf.Max(0.01f, shrinkDuration);
+        elapsed = 0f;
+        while (elapsed < duration)
+        {
+            if (flower == null)
+            {
+                yield break;
+            }
+
+            elapsed += Time.deltaTime;
+            flower.localScale = Vector3.Lerp(startingScale, Vector3.zero, Mathf.Clamp01(elapsed / duration));
+            yield return null;
+        }
+
+        if (flower != null)
+        {
+            Destroy(flower.gameObject);
+        }
     }
 
     private void OnValidate()
     {
         spawnHeight = -Mathf.Abs(spawnHeight);
         scaleInDuration = Mathf.Max(0.01f, scaleInDuration);
+        flowerLifetime = Mathf.Max(0f, flowerLifetime);
+        shrinkDuration = Mathf.Max(0.01f, shrinkDuration);
     }
 }
