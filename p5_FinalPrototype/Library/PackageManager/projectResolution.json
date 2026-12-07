@@ -29,6 +29,16 @@
       "source": "builtin",
       "testable": false
     },
+    "com.unity.ugui@2.0.0": {
+      "name": "com.unity.ugui",
+      "displayName": "uGUI",
+      "resolvedPath": "C:\\Users\\Aydan\\Documents\\GitHub\\CART-315\\p5_FinalPrototype\\Library\\PackageCache\\com.unity.ugui@0e6b3c20b946",
+      "fingerprint": "0e6b3c20b9465c419d77f9b228cde16f5c94adbd",
+      "editorCompatibility": "2019.2.0a1",
+      "version": "2.0.0",
+      "source": "builtin",
+      "testable": false
+    },
     "com.unity.modules.accessibility@1.0.0": {
       "name": "com.unity.modules.accessibility",
       "displayName": "Accessibility",

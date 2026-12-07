@@ -78,6 +78,8 @@ With the in class presentation I had several ideas suggested that could fix some
 
 I was also told to think about the reason why I added an option for the player to move the bee up and down and if this motion has any relation to any gameplay inside the game. Thinking about it I don't see any good reason as to why I added it outside of because I wanted to add it to see if I could make it work. I think I should remove them to make the gameplay more stripped down.  
 
+I also made the flowers that enters a collision with the bee disappear just like the kid does. I should now add a health bar for the bar that gradually goes down and replenishes when gathering the flowers. 
+
 
 
 

@@ -3,10 +3,9 @@ using UnityEngine;
 
 public class FlowerSpawner : MonoBehaviour
 {
-    private const float SpawnIntervalSeconds = 7f;
-
     [SerializeField] private GameObject flowerTemplate;
     [SerializeField] private BoxCollider spawnArea;
+    [SerializeField] private float spawnIntervalSeconds = 7f;
     [SerializeField] private float spawnHeight = -1.1f;
     [SerializeField] private float scaleInDuration = 1f;
     [SerializeField] private float flowerLifetime = 12f;
@@ -29,10 +28,10 @@ public class FlowerSpawner : MonoBehaviour
         flowerTemplate.transform.position = basePosition;
         SetFlowerBodiesKinematic(flowerTemplate);
         Debug.Log(
-            $"FlowerSpawner ready on {name}. Base flower height: {flowerTemplate.transform.position.y}. Spawn height: {spawnHeight}. A flower will spawn every {SpawnIntervalSeconds} seconds.",
+            $"FlowerSpawner ready on {name}. Base flower height: {flowerTemplate.transform.position.y}. Spawn height: {spawnHeight}. A flower will spawn every {spawnIntervalSeconds} seconds.",
             this);
 
-        InvokeRepeating(nameof(SpawnFlower), SpawnIntervalSeconds, SpawnIntervalSeconds);
+        InvokeRepeating(nameof(SpawnFlower), spawnIntervalSeconds, spawnIntervalSeconds);
     }
 
     public void SpawnFlower()
@@ -151,6 +150,7 @@ public class FlowerSpawner : MonoBehaviour
     private void OnValidate()
     {
         spawnHeight = -Mathf.Abs(spawnHeight);
+        spawnIntervalSeconds = Mathf.Max(0.1f, spawnIntervalSeconds);
         scaleInDuration = Mathf.Max(0.01f, scaleInDuration);
         flowerLifetime = Mathf.Max(0f, flowerLifetime);
         shrinkDuration = Mathf.Max(0.01f, shrinkDuration);

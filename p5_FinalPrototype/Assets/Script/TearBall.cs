@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class TearBall : MonoBehaviour
 {
-    private const float FlowerSpawnChance = 0.5f;
+    [SerializeField, Range(0f, 1f)] private float flowerSpawnProbability = 0.5f;
 
     private bool hasSpawnedFlower;
 
@@ -32,12 +32,17 @@ public class TearBall : MonoBehaviour
         }
 
         Vector3 impactPosition = transform.position;
-        if (Random.value < FlowerSpawnChance)
+        if (Random.value < flowerSpawnProbability)
         {
             flowerSpawner.SpawnFlowerAt(impactPosition);
         }
 
         Debug.Log($"TearBall clone {name} disappeared after hitting the floor at X={impactPosition.x:F2}, Y={impactPosition.y:F2}, Z={impactPosition.z:F2}.");
         Destroy(gameObject);
+    }
+
+    private void OnValidate()
+    {
+        flowerSpawnProbability = Mathf.Clamp01(flowerSpawnProbability);
     }
 }

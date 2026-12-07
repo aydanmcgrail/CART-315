@@ -48,7 +48,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 112}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 85
+  controlID: 40
   draggingID: 0
 --- !u!114 &3
 MonoBehaviour:
@@ -224,7 +224,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 112}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 47
+  controlID: 41
   draggingID: 0
 --- !u!114 &10
 MonoBehaviour:
@@ -250,7 +250,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 56}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 48
+  controlID: 42
   draggingID: 0
 --- !u!114 &11
 MonoBehaviour:
@@ -262,7 +262,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 1
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: SceneView
+  m_Name: GameView
   m_EditorClassIdentifier: 
   m_Children: []
   m_Position:
@@ -273,12 +273,12 @@ MonoBehaviour:
     height: 839
   m_MinSize: {x: 202, y: 226}
   m_MaxSize: {x: 4002, y: 4026}
-  m_ActualView: {fileID: 16}
+  m_ActualView: {fileID: 17}
   m_Panes:
   - {fileID: 16}
   - {fileID: 17}
-  m_Selected: 0
-  m_LastSelected: 1
+  m_Selected: 1
+  m_LastSelected: 0
 --- !u!114 &12
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -618,7 +618,7 @@ MonoBehaviour:
       m_Data: 1000000001
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 22604
+    - m_Data: 22602
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -651,7 +651,7 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 22604
+    - m_Data: 22602
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -807,15 +807,11 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -4484
       - m_Data: -1312
-      - m_Data: 22264
-      - m_Data: 22272
-      - m_Data: 22278
-      - m_Data: 22286
-      - m_Data: 22306
-      - m_Data: 22310
-      - m_Data: 22314
+      - m_Data: 22324
+      - m_Data: 22330
+      - m_Data: 22362
+      - m_Data: 22366
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -862,8 +858,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Scene\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 211
-    y: 24
+    x: 210
+    y: 79
     width: 1380
     height: 813
   m_SerializedDataModeController:
@@ -1352,9 +1348,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 3.3780415, y: 3.7326002, z: 22.760544}
+    m_Target: {x: 1.8620876, y: -7.2664385, z: 15.486316}
     speed: 2
-    m_Value: {x: 3.3780415, y: 3.7326002, z: 22.760544}
+    m_Value: {x: 1.8620876, y: -7.2664385, z: 15.486316}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1404,9 +1400,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: -0.19387786, y: 0.3171656, z: -0.06640803, w: -0.9259634}
   m_Size:
-    m_Target: 65.6605
+    m_Target: 20.558277
     speed: 2
-    m_Value: 65.6605
+    m_Value: 20.558277
   m_Ortho:
     m_Target: 0
     speed: 2
@@ -1461,8 +1457,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Game\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 210
-    y: 79
+    x: 211
+    y: 24
     width: 1380
     height: 813
   m_SerializedDataModeController:
@@ -1508,10 +1504,10 @@ MonoBehaviour:
     m_VAllowExceedBaseRangeMin: 1
     m_VAllowExceedBaseRangeMax: 1
     m_ScaleWithWindow: 0
-    m_HSlider: 0
-    m_VSlider: 0
+    m_HSlider: 1
+    m_VSlider: 1
     m_IgnoreScrollWheelUntilClicked: 0
-    m_EnableMouseInput: 0
+    m_EnableMouseInput: 1
     m_EnableSliderZoomHorizontal: 0
     m_EnableSliderZoomVertical: 0
     m_UniformScale: 1
@@ -1522,18 +1518,18 @@ MonoBehaviour:
       y: 21
       width: 1380
       height: 792
-    m_Scale: {x: 0.56829816, y: 0.56829816}
-    m_Translation: {x: 673.7799, y: 386.57892}
+    m_Scale: {x: 0.5832428, y: 0.5832428}
+    m_Translation: {x: 722.0628, y: 406.69006}
     m_MarginLeft: 0
     m_MarginRight: 0
     m_MarginTop: 0
     m_MarginBottom: 0
     m_LastShownAreaInsideMargins:
       serializedVersion: 2
-      x: -1185.6099
-      y: -680.2396
-      width: 2428.3027
-      height: 1393.6346
+      x: -1238.0142
+      y: -697.2912
+      width: 2366.0815
+      height: 1357.925
     m_MinimalGUI: 1
   m_defaultScale: 0.5390625
   m_LastWindowPixelSize: {x: 1380, y: 813}

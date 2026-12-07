@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BeeMotion : MonoBehaviour
@@ -13,7 +14,9 @@ public class BeeMotion : MonoBehaviour
     [SerializeField] private Transform movementReference;
     [SerializeField] private Transform visualModel;
     [SerializeField] private Transform visualWings;
+    [SerializeField] private HealthBar healthBar;
 
+    private readonly HashSet<int> collectedFlowerIds = new HashSet<int>();
     private Vector3 smoothedMovement;
     private Vector3 movementVelocity;
     private Vector3 previousJitterOffset;
@@ -22,6 +25,16 @@ public class BeeMotion : MonoBehaviour
 
     private void Awake()
     {
+        if (healthBar == null)
+        {
+            healthBar = GetComponent<HealthBar>();
+        }
+
+        if (healthBar == null)
+        {
+            Debug.LogError($"BeeMotion on {name} requires a HealthBar reference.", this);
+        }
+
         if (visualModel == null)
         {
             Transform body = transform.Find("BeeBody");
@@ -58,6 +71,16 @@ public class BeeMotion : MonoBehaviour
 
         if (flower != null)
         {
+            if (!collectedFlowerIds.Add(flower.GetInstanceID()))
+            {
+                return;
+            }
+
+            if (healthBar != null)
+            {
+                healthBar.CollectFlower();
+            }
+
             Destroy(flower.gameObject);
         }
     }
@@ -93,7 +116,7 @@ public class BeeMotion : MonoBehaviour
             input -= directionReference.right;
         }
 
-        if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+       /* if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
         {
             input += Vector3.down;
         }
@@ -101,7 +124,7 @@ public class BeeMotion : MonoBehaviour
         if (Input.GetKey(KeyCode.Space))
         {
             input += Vector3.up;
-        }
+        }*/
 
         input = Vector3.ClampMagnitude(input, 1f) * movementSpeed;
         smoothedMovement = Vector3.SmoothDamp(
